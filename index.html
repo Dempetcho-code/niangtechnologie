@@ -3,353 +3,688 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Niang Technologie | Téléphones, ordinateurs et accessoires à Koumassi, Abidjan</title>
-<meta name="description" content="Niang Technologie : vente de téléphones neufs et d'occasion, ordinateurs, manettes et accessoires au grand carrefour de Koumassi, marché N’Dje-Konan, Abidjan. WhatsApp : 0747 947823.">
+<title>Niang Technologie | Smartphones neufs & 2e main, PC et accessoires à Koumassi</title>
+<meta name="description" content="Niang Technologie : vente de téléphones neufs et 2e main, ordinateurs, manettes et accessoires au grand carrefour de Koumassi, marché N’Dje-Konan, Abidjan.">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#14246b;
+  --navy:#0f2b66;
+  --navy-dark:#0a1c42;
+  --blue:#1d4ed8;
   --sky:#2aa3dc;
-  --pale:#eef6fc;
-  --text:#1e293b;
-  --muted:#475569;
-  --border:#dbeafe;
-  --badge-occ:#fef3c7;
-  --badge-occ-txt:#92400e;
-  --badge-new:#dcfce7;
-  --badge-new-txt:#166534;
+  --bg:#ffffff;
+  --surface:#f8fafc;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --new-bg:#dcfce7;
+  --new-txt:#166534;
+  --occ-bg:#fef3c7;
+  --occ-txt:#92400e;
 }
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
   color:var(--text);
-  line-height:1.6;
-  background:#fff;
+  background:var(--bg);
+  line-height:1.5;
   -webkit-font-smoothing:antialiased;
 }
 h1,h2,h3,.brand{
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  color:var(--navy);
+  color:var(--text);
   letter-spacing:-0.02em;
 }
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-.w{max-width:1080px;margin:auto;padding:0 20px}
+button{font:inherit;background:none;border:none;cursor:pointer}
+.w{max-width:1220px;margin:auto;padding:0 18px}
+
+/* Topbar */
+.topbar{background:var(--navy-dark);color:#fff;font-size:0.78rem;padding:7px 0}
+.topbar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar span,.topbar a{display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,0.92)}
 
 /* Header */
-header{border-bottom:1px solid #f1f5f9;background:#fff;position:sticky;top:0;z-index:10}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:0.01em}
-.brand img{width:42px;height:42px;object-fit:contain}
-nav{display:flex;gap:22px;font-weight:600;font-size:0.95rem}
-nav a:hover{color:var(--sky)}
+header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.25rem;color:var(--navy)}
+.brand img{width:34px;height:34px;object-fit:contain;border-radius:8px}
+.header-icons{display:flex;align-items:center;gap:14px;color:var(--text)}
+.icon-btn{width:36px;height:36px;border-radius:99px;display:grid;place-items:center;color:var(--text);position:relative}
+.icon-btn:hover{background:var(--surface)}
+.cart-dot{position:absolute;top:4px;right:4px;background:var(--navy);color:#fff;font-size:0.65rem;font-weight:700;width:16px;height:16px;border-radius:99px;display:grid;place-items:center}
 
-/* Hero */
-.hero{background:linear-gradient(135deg,var(--pale) 0%,#f8fbff 100%);padding:56px 0}
-.hero .w{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:center}
-h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.18;margin-bottom:16px;font-weight:800}
-.hero p{font-size:1.06rem;color:var(--muted);max-width:52ch}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:13px 24px;border-radius:40px;
-  background:var(--navy);color:#fff;font-weight:600;font-size:0.95rem;
-  transition:transform .15s ease,opacity .15s ease;
-}
-.btn:hover{opacity:.92;transform:translateY(-1px)}
-.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-.hero img{
-  width:100%;max-width:260px;justify-self:center;
-  border-radius:24px;background:#fff;padding:18px;
-  box-shadow:0 12px 30px rgba(20,36,107,0.08);
-}
+.nav-bar{display:flex;align-items:center;gap:22px;padding:9px 0 11px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #f1f5f9;font-size:0.84rem;font-weight:500;color:#334155}
+.nav-bar::-webkit-scrollbar{display:none}
+.nav-bar a{white-space:nowrap}
+.nav-bar a:hover{color:var(--navy)}
 
-/* Sections & Filtres */
-section{padding:56px 0}
-h2{font-size:clamp(1.5rem,3vw,1.95rem);margin-bottom:22px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.filters button{
-  font:inherit;font-weight:600;font-size:0.9rem;
-  padding:8px 16px;border-radius:30px;
-  border:2px solid var(--navy);background:#fff;color:var(--navy);
-  cursor:pointer;transition:all .15s ease;
-}
-.filters button[aria-pressed=true]{background:var(--navy);color:#fff}
+/* Barre de recherche repliable */
+.search-drawer{display:none;padding:0 0 12px}
+.search-drawer.open{display:block}
+.search-drawer form{display:flex;gap:8px;max-width:560px}
+.search-drawer input{flex:1;border:1px solid var(--border);border-radius:10px;padding:9px 14px;font:inherit;outline:none}
+.search-drawer button{background:var(--navy);color:#fff;padding:0 18px;border-radius:10px;font-weight:600;font-size:0.88rem}
 
-/* Grille Produits */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
-.card{
-  background:var(--pale);border:1px solid var(--border);
-  border-radius:18px;padding:22px;
-  display:flex;flex-direction:column;gap:8px;
-}
-.card[hidden]{display:none}
-.card img{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:4px;background:#fff}
-.icon{font-size:2.4rem;line-height:1;margin-bottom:4px}
-.badge{
-  align-self:flex-start;
-  font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;
-  padding:3px 10px;border-radius:99px;
-}
-.badge.occ{background:var(--badge-occ);color:var(--badge-occ-txt)}
-.badge.new{background:var(--badge-new);color:var(--badge-new-txt)}
-.card h3{font-size:1.12rem;line-height:1.3}
-.card p{font-size:0.92rem;color:var(--muted)}
-.card .price{font-size:1rem;color:var(--navy);font-weight:700;margin-top:auto;padding-top:6px}
-.card a{
-  color:#fff;background:var(--navy);text-align:center;
-  padding:10px 14px;border-radius:10px;font-weight:600;font-size:0.9rem;
-  margin-top:6px;transition:opacity .15s ease;
-}
-.card a:hover{opacity:.9}
+/* Filtre discret Neuf / 2e main */
+.cond-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 2px}
+.cond-pills{display:flex;gap:8px;flex-wrap:wrap}
+.cond-btn{padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:#fff;color:#334155;font-size:0.82rem;font-weight:600}
+.cond-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 
-/* Comment commander */
-.how{background:var(--pale)}
-.how ol{padding-left:22px;display:grid;gap:10px;font-size:1rem;color:var(--text)}
+/* Hero style capture */
+.hero{padding:26px 0 18px}
+.slide{display:none;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;min-height:330px}
+.slide.active{display:grid}
+.hero-title{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800;line-height:1.12;margin-bottom:12px;color:var(--text)}
+.hero-sub{color:var(--muted);font-size:1rem;margin-bottom:18px}
+.hero-price{font-size:1.35rem;font-weight:800;color:var(--text);margin-bottom:20px}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:12px 22px;border-radius:10px;font-weight:600;font-size:0.92rem}
+.hero-cta:hover{background:var(--blue)}
+.hero-note{margin-top:16px;font-size:0.8rem;color:var(--muted)}
+.hero-art{
+  background:linear-gradient(145deg,#0f172a 0%,#1e3a8a 60%,#2aa3dc 100%);
+  border-radius:22px;min-height:300px;padding:24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(15,43,102,0.14);
+}
+.hero-badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,0.18);backdrop-filter:blur(6px);padding:5px 12px;border-radius:99px;font-size:0.75rem;font-weight:700}
+.hero-emoji{font-size:5.2rem;line-height:1}
+.hero-caption{margin-top:12px;font-size:0.85rem;color:rgba(255,255,255,0.9)}
 
-/* Footer */
-footer{background:var(--navy);color:#fff;padding:48px 0}
-footer h2{color:#fff;margin-bottom:16px}
-footer p{margin-bottom:8px;font-size:0.97rem;opacity:.95}
-footer a{text-decoration:underline;text-underline-offset:3px}
+.slider-nav{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-bottom:10px}
+.slide-count{font-size:0.8rem;color:var(--muted);font-weight:600}
+.slide-dots{display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:99px;background:#cbd5e1}
+.dot.active{width:28px;background:var(--navy)}
+.slide-arrows{display:flex;gap:8px}
+.arrow-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text);display:grid;place-items:center}
+.arrow-btn:hover{border-color:var(--navy);color:var(--navy)}
 
-@media(max-width:720px){
-  .hero{padding:36px 0}
-  .hero .w{grid-template-columns:1fr;text-align:left}
-  .hero img{max-width:170px;order:-1;justify-self:start}
+/* Rayons icônes filaires */
+.cats-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:22px 0 34px}
+.cat-tile{
+  border:1px solid var(--border);border-radius:14px;padding:22px 14px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;background:#fff;
+  transition:border-color .15s,transform .15s;
+}
+.cat-tile:hover{border-color:var(--navy);transform:translateY(-2px)}
+.cat-tile svg{width:38px;height:38px;stroke:var(--text);stroke-width:1.7;fill:none}
+.cat-tile span{font-size:0.88rem;font-weight:600;color:var(--text);text-align:center}
+
+/* Sections produits */
+.section{padding:26px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px}
+.section-head h2{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.see-all{font-size:0.86rem;font-weight:600;color:var(--muted)}
+.see-all:hover{color:var(--navy)}
+
+.products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.p-card{
+  background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;
+  display:flex;flex-direction:column;gap:6px;transition:box-shadow .15s;
+}
+.p-card:hover{box-shadow:0 8px 22px rgba(15,23,42,0.06)}
+.p-card[hidden]{display:none}
+.p-thumb{
+  height:165px;background:var(--surface);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:3.4rem;
+  position:relative;margin-bottom:8px;overflow:hidden;
+}
+.p-thumb img{width:100%;height:100%;object-fit:cover}
+.state-tag{
+  position:absolute;top:8px;left:8px;font-size:0.68rem;font-weight:700;
+  padding:3px 8px;border-radius:99px;text-transform:uppercase;
+}
+.state-tag.new{background:var(--new-bg);color:var(--new-txt)}
+.state-tag.occ{background:var(--occ-bg);color:var(--occ-txt)}
+.p-title{font-size:0.95rem;font-weight:700;color:var(--text);line-height:1.3}
+.p-spec{font-size:0.78rem;color:var(--muted)}
+.p-price{font-size:0.96rem;font-weight:800;color:var(--text);margin-top:auto;padding-top:8px}
+.p-price small{font-weight:600;font-size:0.72rem;color:var(--muted)}
+.p-actions{display:flex;gap:8px;margin-top:8px}
+.p-btn{flex:1;text-align:center;padding:8px 10px;border-radius:8px;font-size:0.8rem;font-weight:600;background:var(--navy);color:#fff}
+.p-btn:hover{background:var(--blue)}
+.p-add{padding:8px 10px;border-radius:8px;border:1px solid var(--border);font-size:0.8rem;font-weight:600;color:var(--text)}
+
+/* Réassurance & Footer */
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.trust-box{border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--surface)}
+.trust-box h3{font-size:0.98rem;margin-bottom:5px}
+.trust-box p{font-size:0.85rem;color:var(--muted)}
+
+footer{background:var(--navy-dark);color:#fff;padding:42px 0 24px;margin-top:44px}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-bottom:24px}
+footer h3{color:#fff;font-size:1rem;margin-bottom:10px}
+footer p,footer li{font-size:0.86rem;color:rgba(255,255,255,0.82);margin-bottom:6px;list-style:none}
+footer a{text-decoration:underline}
+.foot-copy{border-top:1px solid rgba(255,255,255,0.12);padding-top:16px;text-align:center;font-size:0.8rem;color:rgba(255,255,255,0.65)}
+
+@media(max-width:980px){
+  .products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .slide{grid-template-columns:1fr;gap:20px}
+  .hero-art{min-height:220px;order:-1}
+}
+@media(max-width:540px){
+  .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .p-card{padding:11px}
+  .p-thumb{height:125px;font-size:2.5rem}
+  .nav-bar{gap:14px}
 }
 </style>
 </head>
 <body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="w">
+    <a href="tel:+2250747947823">📞 07 47 94 78 23</a>
+    <span>📍 Koumassi · Marché N’Dje-Konan</span>
+    <span>🛡️ Neuf & 2e main, notre engagement</span>
+  </div>
+</div>
+
+<!-- Header avec logo à gauche du nom -->
 <header>
   <div class="w">
-    <a class="brand" href="#"><img src="logo.png" alt="Logo Niang Technologie">NIANG TECHNOLOGIE</a>
-    <nav><a href="#produits">Produits</a><a href="#contact">Contact</a></nav>
+    <div class="header-top">
+      <a class="brand" href="#">
+        <img src="logo.png" alt="Logo Niang Technologie">
+        <span>NIANG TECHNOLOGIE</span>
+      </a>
+      <div class="header-icons">
+        <button class="icon-btn" id="toggleSearch" aria-label="Rechercher">🔍</button>
+        <a class="icon-btn" href="https://wa.me/2250747947823?text=Bonjour%20Niang%20Technologie" aria-label="WhatsApp">💬</a>
+        <a class="icon-btn" id="cartLink" href="#contact" aria-label="Panier / Demande">
+          🛍️
+          <span class="cart-dot" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="nav-bar">
+      <a href="#smartphones">Smartphones ▾</a>
+      <a href="#ordinateurs">Ordinateurs ▾</a>
+      <a href="#gaming">Gaming & Vidéo ▾</a>
+      <a href="#accessoires">Accessoires ▾</a>
+      <a href="#nouveautes">Nouveautés</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="search-drawer" id="searchDrawer">
+      <form onsubmit="return false;">
+        <input id="searchInput" type="search" placeholder="Rechercher : iPhone 12 Pro, iPhone 16 Pro Max, PS5, Gimbal...">
+        <button type="submit">Filtrer</button>
+      </form>
+    </div>
   </div>
 </header>
 
-<main>
-  <div class="hero">
-    <div class="w">
-      <div>
-        <h1>Niang Technologie, téléphones et ordinateurs à Koumassi</h1>
-        <p>Neuf et occasion soignée. Vente de smartphones, ordinateurs, manettes de jeu et accessoires pour créateurs au marché N’Dje-Konan.</p>
-        <div class="actions">
-          <a class="btn" href="https://wa.me/2250747947823?text=Bonjour%20Niang%20Technologie">Écrire sur WhatsApp</a>
-          <a class="btn alt" href="tel:+2250747947823">Appeler la boutique</a>
-        </div>
-      </div>
-      <img src="logo.png" alt="Logo Niang Technologie">
+<main class="w">
+
+  <!-- Filtre discret Neuf / 2e main -->
+  <div class="cond-strip">
+    <div class="cond-pills">
+      <button class="cond-btn active" data-cond="all">Tout</button>
+      <button class="cond-btn" data-cond="new">✨ Neuf</button>
+      <button class="cond-btn" data-cond="occ">♻️ 2e main / Quasi neuf</button>
     </div>
   </div>
 
-  <section id="produits">
-    <div class="w">
-      <h2>Nos produits</h2>
-      <div class="filters">
-        <button data-f="all" aria-pressed="true">Tout</button>
-        <button data-f="tel" aria-pressed="false">Téléphones</button>
-        <button data-f="pc" aria-pressed="false">Ordinateurs</button>
-        <button data-f="gam" aria-pressed="false">Gaming & Vidéo</button>
-        <button data-f="acc" aria-pressed="false">Accessoires PC</button>
+  <!-- Hero Carrousel (01 / 03) -->
+  <section class="hero">
+    <div class="slide active">
+      <div>
+        <h1 class="hero-title">iPhone 16 Pro Max</h1>
+        <p class="hero-sub">2e main soignée avec boîte • 256 Go, triple capteur photo et contrôle en boutique.</p>
+        <div class="hero-price">Prix sur demande</div>
+        <a class="hero-cta" href="https://wa.me/2250747947823?text=Bonjour%20Niang%20Technologie%2C%20prix%20iPhone%2016%20Pro%20Max%20256Go">Découvrir le modèle →</a>
+        <p class="hero-note">À Koumassi (marché N’Dje-Konan), notre équipe vous accompagne.</p>
       </div>
+      <div class="hero-art">
+        <span class="hero-badge">2e MAIN · OCCASION</span>
+        <div class="hero-emoji">📱</div>
+        <div class="hero-caption">iPhone 16 Pro Max 256 Go</div>
+      </div>
+    </div>
 
-      <div class="grid">
-        <!-- Téléphones -->
-        <div class="card" data-c="tel">
-          <div class="icon">📱</div>
-          <span class="badge occ">Quasi neuf</span>
-          <h3>iPhone 12 Pro – 128 Go</h3>
-          <p>Appareil vérifié et testé (Phonecheck), 100 % fonctionnel. Idéal pour la photo et un usage fluide au quotidien.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
+    <div class="slide">
+      <div>
+        <h2 class="hero-title">Manette PS5 DualSense Edge</h2>
+        <p class="hero-sub">Gâchettes réglables, touches arrière interchangeables et 4 profils rapides.</p>
+        <div class="hero-price">Prix sur demande</div>
+        <a class="hero-cta" href="#gaming">Découvrir le modèle →</a>
+        <p class="hero-note">À Koumassi (marché N’Dje-Konan), notre équipe vous accompagne.</p>
+      </div>
+      <div class="hero-art">
+        <span class="hero-badge">NEUF & 2E MAIN</span>
+        <div class="hero-emoji">🎮</div>
+        <div class="hero-caption">PlayStation 5 DualSense Edge</div>
+      </div>
+    </div>
 
-        <div class="card" data-c="tel">
-          <div class="icon">📱</div>
-          <span class="badge occ">Occasion</span>
-          <h3>iPhone 16 Pro Max – 256 Go</h3>
-          <p>Occasion propre avec sa boîte. Grand écran, performances haut de gamme et triple capteur photo professionnel.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
+    <div class="slide">
+      <div>
+        <h2 class="hero-title">iPhone 12 Pro 128 Go</h2>
+        <p class="hero-sub">Quasi neuf testé Phonecheck • 100 % fonctionnel, vérifiez avant de payer.</p>
+        <div class="hero-price">Prix sur demande</div>
+        <a class="hero-cta" href="#smartphones">Découvrir le modèle →</a>
+        <p class="hero-note">À Koumassi (marché N’Dje-Konan), notre équipe vous accompagne.</p>
+      </div>
+      <div class="hero-art">
+        <span class="hero-badge">QUASI NEUF</span>
+        <div class="hero-emoji">📲</div>
+        <div class="hero-caption">iPhone 12 Pro 128 Go</div>
+      </div>
+    </div>
 
-        <div class="card" data-c="tel">
-          <div class="icon">📱</div>
-          <span class="badge new">Neuf & Occasion</span>
-          <h3>Smartphone Android</h3>
-          <p>Modèles adaptés à votre budget pour les réseaux sociaux, les photos et les vidéos.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="tel">
-          <div class="icon">☎️</div>
-          <span class="badge new">Neuf</span>
-          <h3>Téléphone à touches</h3>
-          <p>Simple, robuste et avec une bonne autonomie pour vos appels et SMS.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <!-- Gaming & Création vidéo -->
-        <div class="card" data-c="gam">
-          <div class="icon">🎮</div>
-          <span class="badge new">Neuf & Occasion</span>
-          <h3>Manette PS5 DualSense Edge</h3>
-          <p>Version pro ultra-personnalisable : gâchettes réglables, touches arrière, 4 profils rapides et joysticks remplaçables.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="gam">
-          <div class="icon">🎮</div>
-          <span class="badge new">Neuf & Occasion</span>
-          <h3>Manette sans fil Xbox One (V2)</h3>
-          <p>Modèle 1708 compatible Xbox One, Series X|S et PC Windows 10/11 en Bluetooth ou filaire. Prise jack 3,5 mm incluse.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="gam">
-          <div class="icon">📹</div>
-          <span class="badge new">Neuf</span>
-          <h3>Stabilisateur Gimbal smartphone</h3>
-          <p>Stabilisation motorisée multi-axes avec mini-trépied intégré et suivi automatique pour des vidéos fluides et sans tremblements.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="gam">
-          <div class="icon">🎥</div>
-          <span class="badge new">Neuf</span>
-          <h3>Support cou S7 Pro All-in-One</h3>
-          <p>Support magnétique mains libres en silicone flexible avec lumière rechargeable. Idéal pour les vlogs et vidéos POV.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <!-- Ordinateurs -->
-        <div class="card" data-c="pc">
-          <div class="icon">💻</div>
-          <span class="badge new">Neuf & Occasion</span>
-          <h3>Ordinateur portable étudiant</h3>
-          <p>Léger et fiable pour les cours, la rédaction et les recherches.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="pc">
-          <div class="icon">💻</div>
-          <span class="badge new">Neuf & Occasion</span>
-          <h3>Ordinateur portable bureautique</h3>
-          <p>Performant et confortable pour le travail de bureau et le multitâche.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="pc">
-          <div class="icon">🖥️</div>
-          <span class="badge new">Neuf & Occasion</span>
-          <h3>Ordinateur de bureau</h3>
-          <p>Unité centrale et écran adaptés aux entreprises, cybercafés ou particuliers.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <!-- Accessoires PC -->
-        <div class="card" data-c="acc">
-          <div class="icon">🖱️</div>
-          <span class="badge new">Neuf</span>
-          <h3>Souris</h3>
-          <p>Avec ou sans fil, ergonomique et précise.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="acc">
-          <div class="icon">⌨️</div>
-          <span class="badge new">Neuf</span>
-          <h3>Clavier</h3>
-          <p>Compatible ordinateur de bureau ou portable.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="acc">
-          <div class="icon">💾</div>
-          <span class="badge new">Neuf</span>
-          <h3>Clé USB</h3>
-          <p>Pratique pour transporter et partager vos fichiers.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="acc">
-          <div class="icon">💽</div>
-          <span class="badge new">Neuf</span>
-          <h3>Disque dur externe</h3>
-          <p>Grande capacité pour sauvegarder vos photos, vidéos et documents.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="acc">
-          <div class="icon">🔌</div>
-          <span class="badge new">Neuf</span>
-          <h3>Chargeur d’ordinateur</h3>
-          <p>Indiquez simplement la marque et le modèle de votre PC sur WhatsApp.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
-
-        <div class="card" data-c="acc">
-          <div class="icon">🎒</div>
-          <span class="badge new">Neuf</span>
-          <h3>Sac pour ordinateur</h3>
-          <p>Solide et rembourré pour protéger votre portable lors de vos déplacements.</p>
-          <p class="price">Prix sur demande</p>
-          <a href="#contact">Commander</a>
-        </div>
+    <div class="slider-nav">
+      <span class="slide-count" id="slideCount">01 / 03</span>
+      <div class="slide-dots">
+        <button class="dot active" aria-label="Slide 1"></button>
+        <button class="dot" aria-label="Slide 2"></button>
+        <button class="dot" aria-label="Slide 3"></button>
+      </div>
+      <div class="slide-arrows">
+        <button class="arrow-btn" id="prevBtn" aria-label="Précédent">←</button>
+        <button class="arrow-btn" id="nextBtn" aria-label="Suivant">→</button>
       </div>
     </div>
   </section>
 
-  <section class="how">
-    <div class="w">
-      <h2>Comment commander</h2>
-      <ol>
-        <li>Choisissez un article et appuyez sur « Commander ».</li>
-        <li>Confirmez le prix, l’état (neuf ou occasion) et la disponibilité sur WhatsApp.</li>
-        <li>Passez récupérer votre achat au marché N’Dje-Konan, grand carrefour de Koumassi.</li>
-      </ol>
+  <!-- Rayons icônes filaires (comme capture) -->
+  <section class="cats-strip" aria-label="Rayons">
+    <a class="cat-tile" href="#smartphones">
+      <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+      <span>Smartphones</span>
+    </a>
+    <a class="cat-tile" href="#ordinateurs">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+      <span>Ordinateurs</span>
+    </a>
+    <a class="cat-tile" href="#gaming">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><line x1="7" y1="12.5" x2="11" y2="12.5"/><line x1="9" y1="10.5" x2="9" y2="14.5"/><circle cx="16" cy="12.5" r="1.2"/></svg>
+      <span>Gaming & Vidéo</span>
+    </a>
+    <a class="cat-tile" href="#accessoires">
+      <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><line x1="12" y1="7" x2="12" y2="11"/></svg>
+      <span>Accessoires PC</span>
+    </a>
+    <a class="cat-tile" href="#nouveautes">
+      <svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg>
+      <span>Nouveautés</span>
+    </a>
+    <a class="cat-tile" href="#contact">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11.5a7 7 0 0 1 14 0C19 15.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span>Boutique</span>
+    </a>
+  </section>
+
+  <!-- ✨ Nouveautés du magasin -->
+  <section id="nouveautes" class="section">
+    <div class="section-head">
+      <h2>✨ Nouveautés du magasin</h2>
+      <a class="see-all" href="#gaming">Voir tout →</a>
+    </div>
+    <div class="products-grid">
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>📹</div>
+        <h3 class="p-title">Stabilisateur Gimbal smartphone</h3>
+        <p class="p-spec">Stabilisation 3 axes • Trépied & suivi IA</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>🎥</div>
+        <h3 class="p-title">Support cou S7 Pro All-in-One</h3>
+        <p class="p-spec">Magnétique • Lumière rechargeable POV</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>🎮</div>
+        <h3 class="p-title">Manette PS5 DualSense Edge</h3>
+        <p class="p-spec">4 profils Fn • Joysticks remplaçables</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>🎮</div>
+        <h3 class="p-title">Manette Xbox One V2 (1708)</h3>
+        <p class="p-spec">Bluetooth & PC • Jack 3,5 mm</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
     </div>
   </section>
+
+  <!-- ⭐ À la une -->
+  <section id="smartphones" class="section">
+    <div class="section-head">
+      <h2>⭐ À la une · Smartphones</h2>
+      <a class="see-all" href="#contact">Demander un stock →</a>
+    </div>
+    <div class="products-grid">
+      <article class="p-card" data-cond="occ">
+        <div class="p-thumb"><span class="state-tag occ">2e main</span>📱</div>
+        <h3 class="p-title">iPhone 16 Pro Max – 256 Go</h3>
+        <p class="p-spec">Stockage : 256 Go • Avec boîte</p>
+        <div class="p-price">Prix sur demande <small>2e main</small></div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="occ">
+        <div class="p-thumb"><span class="state-tag occ">Quasi neuf</span>📱</div>
+        <h3 class="p-title">iPhone 12 Pro – 128 Go</h3>
+        <p class="p-spec">Testé Phonecheck • 100 % fonctionnel</p>
+        <div class="p-price">Prix sur demande <small>Quasi neuf</small></div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="occ">
+        <div class="p-thumb"><span class="state-tag occ">Neuf & 2e main</span>📲</div>
+        <h3 class="p-title">Smartphone Android</h3>
+        <p class="p-spec">Plusieurs modèles selon budget</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>☎️</div>
+        <h3 class="p-title">Téléphone à touches</h3>
+        <p class="p-spec">Appels & SMS • Longue autonomie</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 🎮 Gaming & Vidéo -->
+  <section id="gaming" class="section">
+    <div class="section-head">
+      <h2>🎮 Gaming & Vidéo</h2>
+      <a class="see-all" href="#contact">Commander →</a>
+    </div>
+    <div class="products-grid">
+      <article class="p-card" data-cond="occ">
+        <div class="p-thumb"><span class="state-tag occ">2e main</span>🎮</div>
+        <h3 class="p-title">Manette PS5 DualSense Edge</h3>
+        <p class="p-spec">Édition pro • Anti-drift</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="occ">
+        <div class="p-thumb"><span class="state-tag occ">2e main</span>🎮</div>
+        <h3 class="p-title">Manette Xbox One (1708)</h3>
+        <p class="p-spec">Xbox Series X|S & PC Windows</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>📹</div>
+        <h3 class="p-title">Gimbal smartphone</h3>
+        <p class="p-spec">Vidéos fluides • Mini trépied</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>🎥</div>
+        <h3 class="p-title">Support tour de cou S7 Pro</h3>
+        <p class="p-spec">Fixation magnétique + lampe LED</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 💻 Ordinateurs -->
+  <section id="ordinateurs" class="section">
+    <div class="section-head">
+      <h2>💻 Ordinateurs</h2>
+      <a class="see-all" href="#contact">Devis rapide →</a>
+    </div>
+    <div class="products-grid">
+      <article class="p-card" data-cond="occ">
+        <div class="p-thumb"><span class="state-tag occ">Neuf & 2e main</span>💻</div>
+        <h3 class="p-title">PC portable étudiant</h3>
+        <p class="p-spec">Léger • Cours & bureautique</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="occ">
+        <div class="p-thumb"><span class="state-tag occ">Neuf & 2e main</span>💻</div>
+        <h3 class="p-title">PC portable bureautique</h3>
+        <p class="p-spec">Rapide • Travail & multitâche</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="occ">
+        <div class="p-thumb"><span class="state-tag occ">Neuf & 2e main</span>🖥️</div>
+        <h3 class="p-title">Ordinateur de bureau</h3>
+        <p class="p-spec">Unité centrale + écran</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>🔌</div>
+        <h3 class="p-title">Chargeur d’ordinateur</h3>
+        <p class="p-spec">Selon marque & modèle</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 🎒 Accessoires PC -->
+  <section id="accessoires" class="section">
+    <div class="section-head">
+      <h2>🎒 Accessoires PC</h2>
+      <a class="see-all" href="#contact">Commander →</a>
+    </div>
+    <div class="products-grid">
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>🖱️</div>
+        <h3 class="p-title">Souris</h3>
+        <p class="p-spec">Filaire ou sans fil</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>⌨️</div>
+        <h3 class="p-title">Clavier</h3>
+        <p class="p-spec">Bureau & portable</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>💾</div>
+        <h3 class="p-title">Clé USB</h3>
+        <p class="p-spec">Transfert rapide de fichiers</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+      <article class="p-card" data-cond="new">
+        <div class="p-thumb"><span class="state-tag new">Neuf</span>💽</div>
+        <h3 class="p-title">Disque dur externe & Sac</h3>
+        <p class="p-spec">Sauvegarde & protection PC</p>
+        <div class="p-price">Prix sur demande</div>
+        <div class="p-actions">
+          <a class="p-btn" href="#">WhatsApp</a>
+          <button class="p-add" type="button">+ Liste</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Réassurance -->
+  <section class="section">
+    <div class="trust-grid">
+      <div class="trust-box">
+        <h3>✅ Neuf & 2e main vérifiés</h3>
+        <p>Chaque téléphone, PC ou manette est contrôlé avant remise au client.</p>
+      </div>
+      <div class="trust-box">
+        <h3>🔍 Vous vérifiez, puis vous payez</h3>
+        <p>Test sur place au marché N’Dje-Konan ou livraison à Abidjan.</p>
+      </div>
+      <div class="trust-box">
+        <h3>💬 Réponse rapide WhatsApp</h3>
+        <p>Disponibilité, état exact et tarifs confirmés en direct.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer id="contact">
   <div class="w">
-    <h2>Venez nous voir</h2>
-    <p>📍 Grand carrefour de Koumassi, marché N’Dje-Konan, Abidjan, Côte d’Ivoire</p>
-    <p>📞 <a href="tel:+2250747947823">+225 0747 947823</a> et <a href="tel:+2250789697766">+225 0789 697766</a></p>
-    <p>💬 <a href="https://wa.me/2250747947823">WhatsApp : +225 0747 947823</a></p>
-    <p><a href="https://www.google.com/maps/search/?api=1&query=Grand+carrefour+Koumassi+march%C3%A9+N%27Dj%C3%A9+Konan+Abidjan">Chercher sur Google Maps</a></p>
+    <div class="foot-grid">
+      <div>
+        <h3>Niang Technologie</h3>
+        <p>Smartphones neufs et 2e main, ordinateurs, manettes et accessoires à Koumassi.</p>
+      </div>
+      <div>
+        <h3>Adresse & Contacts</h3>
+        <p>📍 Grand carrefour de Koumassi, marché N’Dje-Konan, Abidjan</p>
+        <p>📞 <a href="tel:+2250747947823">+225 0747 947823</a> / <a href="tel:+2250789697766">+225 0789 697766</a></p>
+        <p>💬 <a href="https://wa.me/2250747947823">WhatsApp : +225 0747 947823</a></p>
+      </div>
+      <div>
+        <h3>Liste sélectionnée</h3>
+        <p id="selectedSummary">Aucun article ajouté pour le moment.</p>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 Niang Technologie — Koumassi, Abidjan.</div>
   </div>
 </footer>
 
 <script>
-document.querySelectorAll('.card').forEach(c=>{
-  const title=c.querySelector('h3').textContent;
-  c.querySelector('a').href='https://wa.me/2250747947823?text='+encodeURIComponent('Bonjour Niang Technologie, je suis intéressé par : '+title);
+// Carrousel Hero
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+const countEl = document.getElementById('slideCount');
+let idx = 0;
+function goSlide(n) {
+  idx = (n + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  countEl.textContent = `0${idx + 1} / 0${slides.length}`;
+}
+document.getElementById('prevBtn').onclick = () => goSlide(idx - 1);
+document.getElementById('nextBtn').onclick = () => goSlide(idx + 1);
+dots.forEach((d, i) => d.onclick = () => goSlide(i));
+
+// Recherche
+const drawer = document.getElementById('searchDrawer');
+const searchInput = document.getElementById('searchInput');
+document.getElementById('toggleSearch').onclick = () => {
+  drawer.classList.toggle('open');
+  searchInput.focus();
+};
+
+// Filtre Neuf / 2e main + Recherche
+let activeCond = 'all';
+const condBtns = document.querySelectorAll('.cond-btn');
+function filterCards() {
+  const q = searchInput.value.toLowerCase().trim();
+  document.querySelectorAll('.p-card').forEach(card => {
+    const okCond = activeCond === 'all' || card.dataset.cond === activeCond;
+    const okSearch = !q || card.textContent.toLowerCase().includes(q);
+    card.hidden = !(okCond && okSearch);
+  });
+}
+condBtns.forEach(btn => btn.onclick = () => {
+  activeCond = btn.dataset.cond;
+  condBtns.forEach(b => b.classList.toggle('active', b === btn));
+  filterCards();
 });
-const b=document.querySelectorAll('.filters button');
-b.forEach(x=>x.onclick=()=>{
-  b.forEach(y=>y.setAttribute('aria-pressed',y===x));
-  document.querySelectorAll('.card').forEach(c=>c.hidden=x.dataset.f!=='all'&&c.dataset.c!==x.dataset.f);
+searchInput.addEventListener('input', filterCards);
+
+// Liens WhatsApp & Liste de commande
+const basket = [];
+const cartCount = document.getElementById('cartCount');
+const summary = document.getElementById('selectedSummary');
+document.querySelectorAll('.p-card').forEach(card => {
+  const title = card.querySelector('.p-title').textContent;
+  const tag = card.querySelector('.state-tag')?.textContent || '';
+  const waBtn = card.querySelector('.p-btn');
+  waBtn.href = 'https://wa.me/2250747947823?text=' + encodeURIComponent(`Bonjour Niang Technologie, je veux le prix de : ${title} (${tag})`);
+
+  card.querySelector('.p-add').onclick = () => {
+    basket.push(`${title} (${tag})`);
+    cartCount.textContent = basket.length;
+    summary.innerHTML = basket.join(', ') + ` — <a href="https://wa.me/2250747947823?text=${encodeURIComponent('Bonjour Niang Technologie, voici ma liste : ' + basket.join(' | '))}">Envoyer sur WhatsApp</a>`;
+  };
 });
 </script>
 </body>
